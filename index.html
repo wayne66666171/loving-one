@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loving One - 为 ADHD 设计的专注伙伴</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#1A1714',
+            darkSurface: '#242019',
+            darkCard: '#2E2A23',
+            cream: '#FAF3E0',
+            warmwhite: '#FFF8F0',
+            sand: '#F2E8C9',
+            amber: '#E8933B',
+            amberLight: '#F5C882',
+            amberDim: 'rgba(232,147,59,0.15)',
+            textPrimary: '#FAF3E0',
+            textSecondary: 'rgba(250,243,224,0.6)',
+            textMuted: 'rgba(250,243,224,0.35)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans SC', sans-serif; background: #1A1714; color: #FAF3E0; overflow-x: hidden; }
+    .font-display { font-family: 'Playfair Display', 'Noto Sans SC', serif; }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Breathing dot */
+    @keyframes breathe {
+      0%, 100% { opacity: 0.3; box-shadow: 0 0 4px rgba(232,147,59,0.3); }
+      50% { opacity: 1; box-shadow: 0 0 16px rgba(232,147,59,0.6); }
+    }
+    .dot-breathe { animation: breathe 3s ease-in-out infinite; }
+
+    /* Fade in on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Hero parallax */
+    .hero-section {
+      background: radial-gradient(ellipse at 50% 80%, rgba(232,147,59,0.08) 0%, transparent 60%),
+                  linear-gradient(180deg, #1A1714 0%, #1E1B16 100%);
+    }
+
+    /* Nav */
+    .nav-glass {
+      background: rgba(26, 23, 20, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 0.5px solid rgba(250,243,224,0.06);
+    }
+
+    /* Section divider */
+    .section-dark { background: #1A1714; }
+    .section-darker { background: #151210; }
+    .section-warm { background: linear-gradient(180deg, #1E1B16 0%, #1A1714 100%); }
+
+    /* Product image glow */
+    .product-glow {
+      filter: drop-shadow(0 20px 60px rgba(232,147,59,0.1));
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+    }
+    .product-glow:hover {
+      transform: scale(1.02) translateY(-4px);
+      filter: drop-shadow(0 30px 80px rgba(232,147,59,0.15));
+    }
+
+    /* Stat number */
+    .stat-num {
+      background: linear-gradient(135deg, #F5C882 0%, #E8933B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Card */
+    .glass-card {
+      background: rgba(46, 42, 35, 0.5);
+      border: 0.5px solid rgba(250,243,224,0.06);
+      backdrop-filter: blur(10px);
+      transition: all 0.4s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(232,147,59,0.2);
+      background: rgba(46, 42, 35, 0.7);
+    }
+
+    /* Mode card accent */
+    .mode-accent {
+      position: relative;
+    }
+    .mode-accent::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(180deg, #E8933B 0%, transparent 100%);
+      border-radius: 2px;
+    }
+
+    /* Community image */
+    .community-img {
+      transition: transform 0.5s ease;
+    }
+    .community-img:hover {
+      transform: scale(1.03);
+    }
+
+    /* CTA button */
+    .btn-primary {
+      background: linear-gradient(135deg, #E8933B 0%, #D47C2A 100%);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 8px 30px rgba(232,147,59,0.3);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      border: 0.5px solid rgba(250,243,224,0.2);
+      transition: all 0.3s ease;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(250,243,224,0.4);
+      background: rgba(250,243,224,0.05);
+    }
+
+    /* Video placeholder */
+    .video-slot {
+      background: rgba(46, 42, 35, 0.3);
+      border: 1px dashed rgba(232,147,59,0.25);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #1A1714; }
+    ::-webkit-scrollbar-thumb { background: rgba(232,147,59,0.3); border-radius: 2px; }
+
+    /* Pain point icon ring */
+    .icon-ring {
+      background: rgba(232,147,59,0.08);
+      border: 0.5px solid rgba(232,147,59,0.15);
+    }
+
+    /* Flow step */
+    .flow-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(232,147,59,0.4), rgba(232,147,59,0.1));
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-2 h-2 rounded-full bg-amber dot-breathe"></div>
+        <span class="font-display text-base font-medium tracking-wider text-textPrimary">Loving One</span>
+      </div>
+      <div class="hidden md:flex items-center gap-10 text-[13px] text-textSecondary tracking-wide">
+        <a href="#problem" class="hover:text-textPrimary transition-colors duration-300">ADHD</a>
+        <a href="#product" class="hover:text-textPrimary transition-colors duration-300">产品</a>
+        <a href="#science" class="hover:text-textPrimary transition-colors duration-300">研究</a>
+        <a href="#tech" class="hover:text-textPrimary transition-colors duration-300">技术</a>
+        <a href="#story" class="hover:text-textPrimary transition-colors duration-300">关于</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero-section min-h-screen flex items-center justify-center relative pt-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full">
+      <div class="grid lg:grid-cols-2 gap-16 items-center min-h-[85vh]">
+        <!-- Text -->
+        <div class="reveal">
+          <p class="text-[13px] text-amber tracking-[0.2em] uppercase mb-6">为 ADHD 设计的专注伙伴</p>
+          <h1 class="font-display text-5xl md:text-7xl font-semibold leading-[1.1] mb-8 tracking-tight">
+            Loving<br>One
+          </h1>
+          <p class="text-xl md:text-2xl text-textSecondary font-light leading-relaxed mb-4">
+            一枚戒指，一副耳夹。
+          </p>
+          <p class="text-base text-textMuted leading-relaxed mb-10 max-w-md">
+            基于斯坦福大学声学研究，通过感官增强帮助 ADHD 人群启动任务、保持专注。无需意志力对抗。
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="#product" class="btn-primary px-7 py-3 rounded-full text-sm font-medium text-dark inline-flex items-center gap-2">
+              了解产品 <i class="fa fa-arrow-right text-xs"></i>
+            </a>
+            <a href="#demo" class="btn-ghost px-7 py-3 rounded-full text-sm font-medium text-textSecondary inline-flex items-center gap-2">
+              <i class="fa fa-play text-[10px]"></i> 观看演示
+            </a>
+          </div>
+        </div>
+        <!-- Product Image -->
+        <div class="reveal reveal-delay-2 flex justify-center lg:justify-end">
+          <div class="relative">
+            <img src="images/product/SMQSEvc68KXnazg9.webp" alt="Loving One" class="w-[340px] md:w-[440px] product-glow rounded-3xl">
+            <div class="absolute -bottom-6 -left-6 md:-bottom-10 md:-left-10">
+              <img src="images/product/vDrvTNnXmIwyqloI.webp" alt="Loving One Ring" class="w-[130px] md:w-[170px] product-glow rounded-2xl">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll hint -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+      <div class="w-[1px] h-10 bg-gradient-to-b from-transparent to-amber/30"></div>
+      <span class="text-[11px] text-textMuted tracking-widest uppercase">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ========== PROBLEM: WHY ADHD MATTERS ========== -->
+  <section id="problem" class="section-darker py-28 lg:py-36">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <!-- Header -->
+      <div class="max-w-3xl mb-20 reveal">
+        <p class="text-[13px] text-amber tracking-[0.2em] uppercase mb-4">ADHD 人群</p>
+        <h2 class="font-display text-3xl md:text-5xl font-semibold leading-tight mb-6">
+          一个被严重忽视的群体
+        </h2>
+        <p class="text-base text-textSecondary leading-relaxed max-w-2xl">
+          ADHD 不是"不够努力"。是大脑的多巴胺系统不配合——他们知道该做什么，就是启动不了。这不是意志力问题，是神经生物学问题。
+        </p>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid md:grid-cols-3 gap-6 mb-20">
+        <div class="glass-card rounded-2xl p-8 reveal">
+          <div class="stat-num text-5xl md:text-6xl font-display font-bold mb-3">4.3亿</div>
+          <p class="text-sm text-textSecondary">全球 ADHD 患者总数</p>
+          <p class="text-xs text-textMuted mt-1">基于 5.29% 患病率</p>
+        </div>
+        <div class="glass-card rounded-2xl p-8 reveal reveal-delay-1">
+          <div class="stat-num text-5xl md:text-6xl font-display font-bold mb-3">75%</div>
+          <p class="text-sm text-textSecondary">成人期才被发现</p>
+          <p class="text-xs text-textMuted mt-1">50-75% 的患者在儿童期未被诊断</p>
+        </div>
+        <div class="glass-card rounded-2xl p-8 reveal reveal-delay-2">
+          <div class="stat-num text-5xl md:text-6xl font-display font-bold mb-3">3.6亿</div>
+          <p class="text-sm text-textSecondary">全球成人 ADHD 患者</p>
+          <p class="text-xs text-textMuted mt-1">影响工作、生活、人际关系</p>
+        </div>
+      </div>
+
+      <!-- Pain Points -->
+      <div class="grid md:grid-cols-2 gap-5 max-w-4xl">
+        <div class="glass-card rounded-xl p-6 flex gap-4 items-start reveal">
+          <div class="icon-ring w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+            <i class="fa fa-bolt text-amber text-sm"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-textPrimary mb-1.5">启动困难</h4>
+            <p class="text-[13px] text-textSecondary leading-relaxed">清单列好了，步骤拆好了，就是动不了。大脑觉得不够刺激，分泌不出多巴胺来启动行动。</p>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-6 flex gap-4 items-start reveal reveal-delay-1">
+          <div class="icon-ring w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+            <i class="fa fa-clock-o text-amber text-sm"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-textPrimary mb-1.5">时间黑洞</h4>
+            <p class="text-[13px] text-textSecondary leading-relaxed">对时间流逝没有感知。说好"再看五分钟"，一抬头两小时过去了。</p>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-6 flex gap-4 items-start reveal">
+          <div class="icon-ring w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+            <i class="fa fa-random text-amber text-sm"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-textPrimary mb-1.5">注意力漂移</h4>
+            <p class="text-[13px] text-textSecondary leading-relaxed">做着 A 想到 B，打开 B 又看到 C。大脑的注意力过滤器失灵了。</p>
+          </div>
+        </div>
+        <div class="glass-card rounded-xl p-6 flex gap-4 items-start reveal reveal-delay-1">
+          <div class="icon-ring w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+            <i class="fa fa-puzzle-piece text-amber text-sm"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-medium text-textPrimary mb-1.5">思维混沌</h4>
+            <p class="text-[13px] text-textSecondary leading-relaxed">脑子里同时二十件事在转，但哪件都抓不住。想法很多，理不清。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCT ========== -->
+  <section id="product" class="section-warm py-28 lg:py-36">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <!-- Header -->
+      <div class="text-center mb-20 reveal">
+        <p class="text-[13px] text-amber tracking-[0.2em] uppercase mb-4">产品</p>
+        <h2 class="font-display text-3xl md:text-5xl font-semibold leading-tight mb-6">
+          一枚戒指 + 一副耳夹
+        </h2>
+        <p class="text-base text-textSecondary max-w-lg mx-auto">
+          不是又一个提醒你"该做事了"的工具。而是让做事本身，变得有感觉。
+        </p>
+      </div>
+
+      <!-- Product Gallery -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-24">
+        <div class="rounded-2xl overflow-hidden aspect-square reveal">
+          <img src="images/product/chQtssd5yWcoKwHu.webp" alt="耳机" class="w-full h-full object-cover product-glow">
+        </div>
+        <div class="rounded-2xl overflow-hidden aspect-square reveal reveal-delay-1">
+          <img src="images/product/SX3OKYAbt2hZbCMZ.webp" alt="耳机俯视" class="w-full h-full object-cover product-glow">
+        </div>
+        <div class="rounded-2xl overflow-hidden aspect-square reveal reveal-delay-2">
+          <img src="images/product/K2ESoYsCS9XdCGiE.webp" alt="戒指" class="w-full h-full object-cover product-glow">
+        </div>
+        <div class="rounded-2xl overflow-hidden aspect-square reveal reveal-delay-3">
+          <img src="images/product/Sm5hYMe37OcdceYk.webp" alt="戒指细节" class="w-full h-full object-cover product-glow">
+        </div>
+      </div>
+
+      <!-- Two Modes -->
+      <div class="grid lg:grid-cols-2 gap-6 max-w-5xl mx-auto mb-20">
+        <!-- Mode 1 -->
+        <div class="glass-card mode-accent rounded-2xl p-8 lg:p-10 reveal">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="icon-ring w-11 h-11 rounded-full flex items-center justify-center">
+              <i class="fa fa-headphones text-amber"></i>
+            </div>
+            <div>
+              <p class="text-[11px] text-amber tracking-widest uppercase">模式一</p>
+              <h3 class="font-display text-xl font-medium">感官增强</h3>
+            </div>
+          </div>
+          <div class="space-y-4 text-[13px] text-textSecondary leading-[1.8]">
+            <p><span class="text-textPrimary font-medium">始终开启，零操作。</span></p>
+            <p>戒指上的微型麦克风采集手部动作的声音——打字的噼啪、翻页的沙沙、书写的摩擦——通过低延迟蓝牙传输到耳夹，增强放大后实时播放。</p>
+            <p>这些被放大的声音让日常动作变得<span class="text-textPrimary">有质感、有节奏、有反馈</span>。多巴胺自然分泌，专注自然发生。</p>
+            <div class="mt-6 p-4 rounded-xl bg-amber/5 border border-amber/10">
+              <p class="text-[12px] text-textMuted"><i class="fa fa-lightbulb-o text-amber/60 mr-1.5"></i>不需要你操作任何东西。你只管做事，它让做事变得更好。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2 -->
+        <div class="glass-card mode-accent rounded-2xl p-8 lg:p-10 reveal reveal-delay-1">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="icon-ring w-11 h-11 rounded-full flex items-center justify-center">
+              <i class="fa fa-microphone text-amber"></i>
+            </div>
+            <div>
+              <p class="text-[11px] text-amber tracking-widest uppercase">模式二</p>
+              <h3 class="font-display text-xl font-medium">AI 语音助手</h3>
+            </div>
+          </div>
+          <div class="space-y-4 text-[13px] text-textSecondary leading-[1.8]">
+            <p><span class="text-textPrimary font-medium">按一下耳夹，说就好了。</span></p>
+            <p>"等下要写作业、还要喝水、下午三点要交东西、晚上洗澡、别忘喂狗……"</p>
+            <p>随便说，乱着说，断断续续也行。AI 自动帮你理成清晰的任务列表，到时间了戒指震动提醒。<span class="text-textPrimary">它接受你的混乱，帮你变成秩序。</span></p>
+            <div class="mt-6 p-4 rounded-xl bg-amber/5 border border-amber/10">
+              <p class="text-[12px] text-textMuted"><i class="fa fa-lightbulb-o text-amber/60 mr-1.5"></i>只在你想用的时候才用。不用也没关系，模式一依然在默默工作。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How it works flow -->
+      <div class="flex flex-col md:flex-row items-center justify-center gap-6 reveal">
+        <div class="flex flex-col items-center gap-2">
+          <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/5">
+            <img src="images/product/m1xQ3Pd8C0r2OWiT.webp" alt="戒指" class="w-full h-full object-cover">
+          </div>
+          <span class="text-[11px] text-textMuted">戒指采集</span>
+        </div>
+        <div class="flow-line hidden md:block"></div>
+        <div class="w-[1px] h-6 bg-amber/20 md:hidden"></div>
+        <div class="flex flex-col items-center gap-2">
+          <div class="w-16 h-16 rounded-2xl icon-ring flex items-center justify-center">
+            <i class="fa fa-bluetooth text-amber"></i>
+          </div>
+          <span class="text-[11px] text-textMuted">低延迟传输</span>
+        </div>
+        <div class="flow-line hidden md:block"></div>
+        <div class="w-[1px] h-6 bg-amber/20 md:hidden"></div>
+        <div class="flex flex-col items-center gap-2">
+          <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/5">
+            <img src="images/product/g0MQ9fsNBQ7XMQhr.webp" alt="耳夹" class="w-full h-full object-cover">
+          </div>
+          <span class="text-[11px] text-textMuted">耳夹增强</span>
+        </div>
+        <div class="flow-line hidden md:block"></div>
+        <div class="w-[1px] h-6 bg-amber/20 md:hidden"></div>
+        <div class="flex flex-col items-center gap-2">
+          <div class="w-16 h-16 rounded-2xl icon-ring flex items-center justify-center">
+            <i class="fa fa-smile-o text-amber text-xl"></i>
+          </div>
+          <span class="text-[11px] text-textMuted">自然专注</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SCENARIOS ========== -->
+  <section class="section-dark py-28 lg:py-36">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl mb-16 reveal">
+        <p class="text-[13px] text-amber tracking-[0.2em] uppercase mb-4">使用场景</p>
+        <h2 class="font-display text-3xl md:text-5xl font-semibold leading-tight mb-6">
+          需要输出的时候，戴上它
+        </h2>
+        <p class="text-base text-textSecondary">不是全天佩戴的设备。是准备进入工作状态时的仪式感伙伴。</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal">
+          <div class="video-slot rounded-2xl aspect-[4/3] flex items-center justify-center mb-5">
+            <span class="text-amber/30 text-sm">场景图 · 待补充</span>
+          </div>
+          <h4 class="text-sm font-medium mb-2">写报告 / 写论文</h4>
+          <p class="text-[13px] text-textSecondary leading-relaxed">打字声被温柔地放大，每一次敲击都有反馈。无聊的文档工作变得有节奏感。</p>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="video-slot rounded-2xl aspect-[4/3] flex items-center justify-center mb-5">
+            <span class="text-amber/30 text-sm">场景图 · 待补充</span>
+          </div>
+          <h4 class="text-sm font-medium mb-2">处理杂事</h4>
+          <p class="text-[13px] text-textSecondary leading-relaxed">按一下耳夹，把脑子里的乱七八糟倒出来。AI 帮你理好，戒指到时间提醒你。</p>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="video-slot rounded-2xl aspect-[4/3] flex items-center justify-center mb-5">
+            <span class="text-amber/30 text-sm">场景图 · 待补充</span>
+          </div>
+          <h4 class="text-sm font-medium mb-2">学习 / 备考</h4>
+          <p class="text-[13px] text-textSecondary leading-relaxed">翻书声、笔尖声被增强。枯燥的学习过程有了感官陪伴，更容易进入心流。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SCIENCE ========== -->
+  <section id="science" class="section-darker py-28 lg:py-36">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl mb-16 reveal">
+        <p class="text-[13px] text-amber tracking-[0.2em] uppercase mb-4">科学依据</p>
+        <h2 class="font-display text-3xl md:text-5xl font-semibold leading-tight">
+          站在斯坦福的肩膀上
+        </h2>
+      </div>
+
+      <div class="max-w-4xl reveal">
+        <div class="glass-card rounded-2xl p-8 lg:p-12">
+          <div class="flex items-start gap-4 mb-10">
+            <div class="icon-ring w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+              <i class="fa fa-flask text-amber"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-medium mb-1">Audio Augmentation of Manual Interactions to Support Mindfulness</h3>
+              <p class="text-[13px] text-textSecondary">Yujie Tao et al. · Stanford SHAPE Lab</p>
+              <p class="text-[11px] text-textMuted mt-0.5">ACM IMWUT (2025) · DOI: 10.1145/3770706</p>
+            </div>
+          </div>
+
+          <p class="text-[13px] text-textSecondary leading-[1.8] mb-8">
+            斯坦福大学 SHAPE 实验室发现：<span class="text-textPrimary">将手部动作产生的声音放大并回传给用户，能显著提升正念水平和对当下的专注度。</span>
+          </p>
+
+          <div class="grid md:grid-cols-3 gap-4 mb-10">
+            <div class="rounded-xl bg-amber/5 border border-amber/10 p-5 text-center">
+              <div class="stat-num text-3xl font-display font-bold">60人</div>
+              <p class="text-[11px] text-textMuted mt-1">对照实验规模</p>
+            </div>
+            <div class="rounded-xl bg-amber/5 border border-amber/10 p-5 text-center">
+              <div class="stat-num text-3xl font-display font-bold">显著</div>
+              <p class="text-[11px] text-textMuted mt-1">正念水平 & 探索行为提升</p>
+            </div>
+            <div class="rounded-xl bg-amber/5 border border-amber/10 p-5 text-center">
+              <div class="stat-num text-3xl font-display font-bold">ADHD</div>
+              <p class="text-[11px] text-textMuted mt-1">明确提及可用于辅助干预</p>
+            </div>
+          </div>
+
+          <div class="space-y-4 mb-8">
+            <blockquote class="border-l-2 border-amber/30 pl-5 italic text-[13px] text-textSecondary/80">
+              "我感觉自己能像孩子一样进入玩耍状态，这种感觉既亲切又安心。"
+              <span class="block text-[11px] not-italic text-textMuted mt-1">—— 实验参与者</span>
+            </blockquote>
+            <blockquote class="border-l-2 border-amber/30 pl-5 italic text-[13px] text-textSecondary/80">
+              "这是一种帮助人们重新爱上世界的方式，仿佛找回了曾经失去的东西。"
+              <span class="block text-[11px] not-italic text-textMuted mt-1">—— 实验参与者</span>
+            </blockquote>
+          </div>
+
+          <p class="text-[13px] text-textSecondary leading-[1.8]">
+            Loving One 将这一研究成果产品化：用智能戒指采集手部声音，通过耳夹增强播放，让 ADHD 人群在日常工作中自然获得感官反馈。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DEMO VIDEO ========== -->
+  <section id="demo" class="section-warm py-28 lg:py-36">
+    <div class="max-w-5xl mx-auto px-6 lg:px-10">
+      <div class="text-center mb-12 reveal">
+        <p class="text-[13px] text-amber tracking-[0.2em] uppercase mb-4">演示</p>
+        <h2 class="font-display text-3xl md:text-5xl font-semibold">看看它怎么工作</h2>
+      </div>
+      <div class="reveal">
+        <div class="video-slot rounded-2xl aspect-video flex flex-col items-center justify-center gap-4">
+          <i class="fa fa-play-circle text-amber/25 text-6xl"></i>
+          <span class="text-amber/30 text-sm">产品演示视频 · 待补充</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TECH / OpenClaw ========== -->
+  <section id="tech" class="section-dark py-28 lg:py-36">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-center mb-16 reveal">
+        <p class="text-[13px] text-amber tracking-[0.2em] uppercase mb-4">技术架构</p>
+        <h2 class="font-display text-3xl md:text-5xl font-semibold mb-6">基于 OpenClaw 构建</h2>
+        <p class="text-base text-textSecondary max-w-lg mx-auto">AI 助手由 OpenClaw 开源 Agent 框架驱动</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
+        <div class="glass-card rounded-2xl p-6 text-center reveal">
+          <div class="icon-ring w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-5">
+            <i class="fa fa-user-circle text-amber"></i>
+          </div>
+          <h4 class="text-sm font-medium mb-2">Agent 人格</h4>
+          <p class="text-[12px] text-textMuted leading-relaxed">温暖、不评判的 ADHD 伙伴<br>通过 SOUL.md 定义行为</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center reveal reveal-delay-1">
+          <div class="icon-ring w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-5">
+            <i class="fa fa-cogs text-amber"></i>
+          </div>
+          <h4 class="text-sm font-medium mb-2">Skill 技能</h4>
+          <p class="text-[12px] text-textMuted leading-relaxed">语音→任务结构化<br>智能拆解 · 每日复盘</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center reveal reveal-delay-2">
+          <div class="icon-ring w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-5">
+            <i class="fa fa-heartbeat text-amber"></i>
+          </div>
+          <h4 class="text-sm font-medium mb-2">Heartbeat</h4>
+          <p class="text-[12px] text-textMuted leading-relaxed">定时唤醒 Agent<br>到点提醒 · 超时追踪</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center reveal reveal-delay-3">
+          <div class="icon-ring w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-5">
+            <i class="fa fa-database text-amber"></i>
+          </div>
+          <h4 class="text-sm font-medium mb-2">Memory</h4>
+          <p class="text-[12px] text-textMuted leading-relaxed">学习你的习惯模式<br>越用越懂你</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOUNDER STORY ========== -->
+  <section id="story" class="section-darker py-28 lg:py-36">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl mb-16 reveal">
+        <p class="text-[13px] text-amber tracking-[0.2em] uppercase mb-4">关于创始人</p>
+        <h2 class="font-display text-3xl md:text-5xl font-semibold leading-tight">为什么是我</h2>
+      </div>
+
+      <div class="max-w-4xl">
+        <div class="glass-card rounded-2xl p-8 lg:p-12 mb-12 reveal">
+          <p class="font-display text-2xl font-medium leading-relaxed mb-6">
+            我自己就是一个 ADHD。
+          </p>
+          <div class="space-y-4 text-[14px] text-textSecondary leading-[1.8]">
+            <p>
+              深受拖延、走神和启动困难的折磨。我知道那种"明明知道该做什么，身体就是不动"的绝望感。不是懒，不是不够努力，是大脑不配合。
+            </p>
+            <p>
+              我组织了 ADHD 互助会，举办线下活动，建了测评网站，和几百个 ADHD 伙伴深聊过。我很清楚这个群体最需要什么——
+            </p>
+            <p class="text-textPrimary text-base font-medium">
+              不是又一个告诉你"你应该更自律"的 App，<br>
+              而是一个真正理解你、默默帮你一把的伙伴。
+            </p>
+          </div>
+        </div>
+
+        <!-- Community Photos -->
+        <div class="reveal">
+          <p class="text-[12px] text-textMuted mb-5 tracking-wide">ADHD 互助会线下活动</p>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="rounded-2xl overflow-hidden aspect-[4/3]">
+              <img src="images/community/meetup1.jpg" alt="互助会" class="w-full h-full object-cover community-img">
+            </div>
+            <div class="rounded-2xl overflow-hidden aspect-[4/3]">
+              <img src="images/community/meetup2.jpg" alt="互助会" class="w-full h-full object-cover community-img">
+            </div>
+            <div class="rounded-2xl overflow-hidden aspect-[4/3]">
+              <img src="images/community/meetup3.jpg" alt="互助会" class="w-full h-full object-cover community-img">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <section class="py-32 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark to-transparent"></div>
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-amber/5 rounded-full blur-[120px]"></div>
+    <div class="max-w-3xl mx-auto px-6 text-center relative z-10 reveal">
+      <div class="w-3 h-3 rounded-full bg-amber dot-breathe mx-auto mb-10"></div>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold mb-6 leading-tight">
+        让做事本身<br>变得有感觉
+      </h2>
+      <p class="text-base text-textSecondary mb-3">
+        Loving One，为 ADHD 设计的专注伙伴。
+      </p>
+      <p class="text-[12px] text-textMuted">
+        基于斯坦福大学声学研究 · OpenClaw AI Agent 驱动
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-1.5 h-1.5 rounded-full bg-amber dot-breathe"></div>
+        <span class="text-[13px] text-textSecondary">Loving One</span>
+      </div>
+      <p class="text-[11px] text-textMuted">
+        &copy; 2026 Loving One · 用科技温柔地改变 ADHD 的日常
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
